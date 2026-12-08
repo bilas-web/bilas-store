@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مودا ستور | Moda Store — ألبسة وأحذية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --card: #ffffff;
+      --ink: #14171f;
+      --muted: #646b7a;
+      --accent: #111827;
+      --accent-hover: #27324a;
+      --badge-bg: #eef2ff;
+      --badge-ink: #2563eb;
+      --offer-bg: #f0fdf4;
+      --offer-border: #16a34a;
+      --border: #e5e7eb;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(17, 24, 39, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .logo-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: block;
+    }
+
+    .logo-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      background: #eceef2;
+    }
+
+    /* Views Switcher (Catalog View vs Single Product Order Page) */
+    .hidden-view {
+      display: none !important;
+    }
+
+    /* Hero Clear White */
+    .hero {
+      max-width: 1220px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 30px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+
+    .hero-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1220px;
+      margin: 46px auto 0;
+      padding: 0 20px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.48rem;
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .p-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+    }
+
+    .p-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface);
+    }
+
+    .p-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .p-cat {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--badge-ink);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .p-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .p-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .mini-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .mini-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    .p-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .p-price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    /* Map Section Under Products */
+    .map-section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .map-info h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .map-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .info-pill-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .info-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .map-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 270px;
+      background: #e5e7eb;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* =========================================================
+       SINGLE PRODUCT ORDER PAGE (WHEN CLICKING "اطلب الآن")
+       ========================================================= */
+    .order-page-wrap {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .back-bar {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-page-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .product-preview-card,
+    .checkout-form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-photo {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: block;
+    }
+
+    /* Color Circles Under Photo */
+    .color-picker-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .color-picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .color-circles {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .color-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .color-circle-btn.selected {
+      transform: scale(1.12);
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink);
+    }
+
+    .preview-details {
+      margin-top: 18px;
+    }
+
+    .preview-details h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .preview-details p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Offers Section Inside Order Page */
+    .offers-box {
+      margin-bottom: 20px;
+    }
+
+    .offers-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .offers-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .offer-option {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      transition: all 0.15s;
+    }
+
+    .offer-option.active {
+      background: var(--offer-bg);
+      border-color: var(--offer-border);
+    }
+
+    .offer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .offer-radio {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--offer-border);
+    }
+
+    .offer-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    .offer-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .offer-price-tag {
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 16px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .sum-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-box,
+      .map-section-card,
+      .order-page-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo" id="brandHomeBtn">
+        <div class="logo-box">M</div>
+        <div>
+          <span class="logo-name">مودا ستور</span>
+          <span class="logo-sub">MODA STORE • ألبسة وأحذية</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalogSection" id="navCatalogLink">التشكيلة</a>
+        <a href="#mapSection" id="navMapLink">موقعنا والتوصيل</a>
+      </nav>
+      <a href="#catalogSection" class="btn-primary" id="navOrderBtn">تصفح الموديلات</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: MAIN CATALOG & MAP PAGE
+       ========================================================= -->
+  <main id="catalogView">
+    <section class="hero">
+      <div class="hero-box">
+        <div>
+          <span class="hero-tag">تشكيلة جديدة • توصيل 58 ولاية</span>
+          <h1>سراول، أحذية، وألبسة عصرية بجودة عالية</h1>
+          <p>
+            اختر الموديل اللي يعجبك، اضغط على <strong>اطلب الآن</strong> باش تختار اللون المناسب، تستفيد من العروض، وتكمل الطلب مباشرة عبر واتساب.
+          </p>
+          <a href="#catalogSection" class="btn-primary">اكتشف التشكيلة الآن</a>
+        </div>
+        <div class="hero-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+            alt="تشكيلة ألبسة وأحذية"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="container" id="catalogSection">
+      <div class="sec-head">
+        <div>
+          <h2>الموديلات المتوفرة</h2>
+          <p>اضغط على "اطلب الآن" في أي موديل لاختيار اللون والعرض</p>
+        </div>
+        <div class="tabs" id="categoryTabs">
+          <button type="button" class="tab-btn active" data-cat="all">الكل</button>
+          <button type="button" class="tab-btn" data-cat="سراول">سراول</button>
+          <button type="button" class="tab-btn" data-cat="أحذية">أحذية</button>
+          <button type="button" class="tab-btn" data-cat="تريكوات">تريكوات</button>
+          <button type="button" class="tab-btn" data-cat="جاكيتات">جاكيتات</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Map Under Products -->
+    <section class="container" id="mapSection">
+      <div class="map-section-card">
+        <div class="map-info">
+          <h3>موقع المحل والتوصيل</h3>
+          <p>نضمن لك فحص القطعة قبل الإرسال وتوصيل سريع لجميع الولايات (58 ولاية) للبيت أو للمكتب.</p>
+          <div class="info-pill-list">
+            <div class="info-pill">
+              <strong>الدفع:</strong>
+              <span>عند الاستلام (Cash)</span>
+            </div>
+            <div class="info-pill">
+              <strong>التوصيل:</strong>
+              <span>للبيت أو Stop Desk</span>
+            </div>
+            <div class="info-pill">
+              <strong>الاستبدال:</strong>
+              <span>متوفر في حالة المقاس</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d409481.463849319!2d3.4218853629323203!3d36.696761160839145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128e521f646e1edb%3A0x35c0e93b4118c15d!2z2YjZhNin2YrYqSDYp9mE2KzYstin2KbYsQ!5e0!3m2!1sar!2sdz!4v1796592876779!5m2!1sar!2sdz" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: SINGLE PRODUCT ORDER PAGE (PHOTO + COLORS + OFFERS + FORM)
+       ========================================================= -->
+  <section id="orderPageView" class="order-page-wrap hidden-view">
+    <div class="back-bar">
+      <button type="button" class="btn-outline" id="backToCatalogBtn">← الرجوع لكل الموديلات</button>
+      <span style="font-size: 0.85rem; color: var(--muted);">اختر اللون والعرض ثم أكمل معلوماتك</span>
+    </div>
+
+    <div class="order-page-grid">
+      <!-- Left/Top: Same Photo + Color Circles Under It -->
+      <div class="product-preview-card">
+        <img id="detailPhoto" class="preview-photo" src="" alt="صورة الموديل" />
+
+        <!-- Color Circles Under Photo -->
+        <div class="color-picker-box">
+          <div class="color-picker-header">
+            <strong>اختر اللون:</strong>
+            <span id="selectedColorLabel" style="color: var(--badge-ink); font-weight: 800;">—</span>
+          </div>
+          <div class="color-circles" id="colorCirclesContainer"></div>
+        </div>
+
+        <div class="preview-details">
+          <span class="p-cat" id="detailCat">—</span>
+          <h2 id="detailName">—</h2>
+          <p id="detailDesc">—</p>
+        </div>
+      </div>
+
+      <!-- Right/Bottom: Offers + Customer Info + Wilayas & Rates -->
+      <form class="checkout-form-card" id="checkoutForm">
+        <!-- Offers -->
+        <div class="offers-box">
+          <span class="offers-title">اختر العرض المناسب لك:</span>
+          <div class="offers-list" id="offersContainer"></div>
+        </div>
+
+        <!-- Customer Information -->
+        <div class="form-grid">
+          <div class="field">
+            <label for="custName">الاسم الكامل</label>
+            <input type="text" id="custName" required placeholder="مثال: كريم بن علي" />
+          </div>
+
+          <div class="field">
+            <label for="custPhone">رقم الهاتف</label>
+            <input type="tel" id="custPhone" required placeholder="05XX XX XX XX" />
+          </div>
+
+          <div class="field">
+            <label for="custWilaya">الولاية (مع سعر التوصيل)</label>
+            <select id="custWilaya" required></select>
+          </div>
+
+          <div class="field">
+            <label for="custDeliveryType">نوع التوصيل</label>
+            <select id="custDeliveryType" required>
+              <option value="domicile">توصيل للبيت (À domicile)</option>
+              <option value="stopdesk">توصيل للمكتب (Stop Desk)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="custSize">المقاس (Taille / Pointure)</label>
+            <select id="custSize" required></select>
+          </div>
+
+          <div class="field">
+            <label for="custAddress">البلدية / العنوان</label>
+            <input type="text" id="custAddress" placeholder="اكتب البلدية أو الحي..." />
+          </div>
+        </div>
+
+        <!-- Total Summary -->
+        <div class="summary-card">
+          <div class="sum-row">
+            <span>العرض المختار:</span>
+            <span id="sumOfferPrice">0 دج</span>
+          </div>
+          <div class="sum-row">
+            <span>سعر التوصيل للولاية:</span>
+            <span id="sumShipPrice">0 دج</span>
+          </div>
+          <div class="sum-row total">
+            <span>المجموع الإجمالي:</span>
+            <span id="sumGrandTotal">0 دج</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 13px; font-size: 1rem;">
+            تأكيد الطلب عبر واتساب
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <strong>مودا ستور (Moda Store)</strong> — جميع الحقوق محفوظة © <span id="year"></span>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "213552655609";
+
+    // قائمة المنتجات (سراول، أحذية، تريكوات، جاكيتات) مع ألوانها وعروضها
+    const PRODUCTS = [
+      {
+        id: "cargo-pants-classic",
+        category: "سراول",
+        name: "سروال كارغو قطني مريح",
+        desc: "قماش متين وقصة عصرية تناسب الخرجات اليومية مع جيوب جانبية عملية.",
+        price: 3600,
+        img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=80",
+        sizes: ["38", "40", "42", "44", "46"],
+        colors: [
+          { name: "أسود", hex: "#18181b" },
+          { name: "بيج رملي", hex: "#d6c5ae" },
+          { name: "أخضر زيتي", hex: "#4d5d42" }
+        ],
+        offers: [
+          { id: "off1", label: "قطعة واحدة (1 سروال)", sub: "السعر العادي", qty: 1, totalPrice: 3600 },
+          { id: "off2", label: "عرض 2 سراول", sub: "تخفيض 500 دج", qty: 2, totalPrice: 6700 },
+          { id: "off3", label: "عرض 3 سراول", sub: "تخفيض 1100 دج", qty: 3, totalPrice: 9700 }
+        ]
+      },
+      {
+        id: "urban-sneakers-pro",
+        category: "أحذية",
+        name: "حذاء رياضي كلاسيك مريح",
+        desc: "نعل خفيف ومريح للمشي الطويل بتصميم أنيق يتماشى مع السراول والجينز.",
+        price: 4800,
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+        sizes: ["40", "41", "42", "43", "44"],
+        colors: [
+          { name: "أحمر", hex: "#dc2626" },
+          { name: "أبيض ناصع", hex: "#f8fafc" },
+          { name: "أسود كامل", hex: "#111827" }
+        ],
+        offers: [
+          { id: "off1", label: "حذاء واحد (1 زوج)", sub: "السعر العادي", qty: 1, totalPrice: 4800 },
+          { id: "off2", label: "عرض 2 أحذية", sub: "تخفيض 600 دج", qty: 2, totalPrice: 9000 }
+        ]
+      },
+      {
+        id: "polo-knit-shirt",
+        category: "تريكوات",
+        name: "تريكو بولو محبوك أنيق",
+        desc: "خامة ناعمة وتفصيل مرتب يناسب اللبس الكاجوال والكلاسيك.",
+        price: 2900,
+        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        colors: [
+          { name: "أبيض", hex: "#ffffff" },
+          { name: "أزرق ملكي", hex: "#1d4ed8" },
+          { name: "أحمر داكن", hex: "#991b1b" }
+        ],
+        offers: [
+          { id: "off1", label: "تريكو واحد (1)", sub: "السعر العادي", qty: 1, totalPrice: 2900 },
+          { id: "off2", label: "عرض 2 تريكوات", sub: "تخفيض 400 دج", qty: 2, totalPrice: 5400 },
+          { id: "off3", label: "عرض 3 تريكوات", sub: "تخفيض 900 دج", qty: 3, totalPrice: 7800 }
+        ]
+      },
+      {
+        id: "leather-bomber-jacket",
+        category: "جاكيتات",
+        name: "جاكيت جلد أنيق بياقة كلاسيكية",
+        desc: "قصة فخمة وخياطة متقنة تمنحك إطلالة مميزة في الأجواء المعتدلة والباردة.",
+        price: 6900,
+        img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: [
+          { name: "أسود", hex: "#0f172a" },
+          { name: "بني شوكولا", hex: "#5c3a21" },
+          { name: "برغندي", hex: "#6b1d2f" }
+        ],
+        offers: [
+          { id: "off1", label: "جاكيت واحد (1)", sub: "السعر العادي", qty: 1, totalPrice: 6900 },
+          { id: "off2", label: "عرض 2 جاكيتات", sub: "تخفيض 800 دج", qty: 2, totalPrice: 13000 }
+        ]
+      },
+      {
+        id: "slim-denim-jeans",
+        category: "سراول",
+        name: "سروال جينز سليم فيت",
+        desc: "جينز مرن ومريح بقصة متناسقة لا يتغير لونه مع الغسيل.",
+        price: 3400,
+        img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80",
+        sizes: ["38", "40", "42", "44", "46"],
+        colors: [
+          { name: "أزرق جينز", hex: "#2563eb" },
+          { name: "رمادي غامق", hex: "#374151" }
+        ],
+        offers: [
+          { id: "off1", label: "سروال واحد (1)", sub: "السعر العادي", qty: 1, totalPrice: 3400 },
+          { id: "off2", label: "عرض 2 سراول جينز", sub: "تخفيض 500 دج", qty: 2, totalPrice: 6300 }
+        ]
+      },
+      {
+        id: "casual-loafers-shoes",
+        category: "أحذية",
+        name: "حذاء كاجوال يومي خفيف",
+        desc: "تصميم عملي سهل الارتداء مع نعل مرن يناسب العمل والخروج.",
+        price: 4400,
+        img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+        sizes: ["40", "41", "42", "43", "44"],
+        colors: [
+          { name: "أحمر / أبيض", hex: "#b91c1c" },
+          { name: "كحلي", hex: "#1e3a8a" }
+        ],
+        offers: [
+          { id: "off1", label: "حذاء واحد (1)", sub: "السعر العادي", qty: 1, totalPrice: 4400 },
+          { id: "off2", label: "عرض 2 أحذية", sub: "تخفيض 600 دج", qty: 2, totalPrice: 8200 }
+        ]
+      }
+    ];
+
+    const WILAYAS = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - إن صالح", "54 - إن قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة"
+    ];
+
+    const WILAYA_RATES = {
+      "01": { domicile: 1300, stopdesk: 850 },
+      "02": { domicile: 700,  stopdesk: 450 },
+      "03": { domicile: 900,  stopdesk: 550 },
+      "04": { domicile: 750,  stopdesk: 450 },
+      "05": { domicile: 750,  stopdesk: 450 },
+      "06": { domicile: 700,  stopdesk: 450 },
+      "07": { domicile: 850,  stopdesk: 550 },
+      "08": { domicile: 1100, stopdesk: 700 },
+      "09": { domicile: 600,  stopdesk: 400 },
+      "10": { domicile: 650,  stopdesk: 450 },
+      "11": { domicile: 1450, stopdesk: 950 },
+      "12": { domicile: 850,  stopdesk: 500 },
+      "13": { domicile: 750,  stopdesk: 450 },
+      "14": { domicile: 750,  stopdesk: 450 },
+      "15": { domicile: 650,  stopdesk: 450 },
+      "16": { domicile: 550,  stopdesk: 350 },
+      "17": { domicile: 850,  stopdesk: 550 },
+      "18": { domicile: 750,  stopdesk: 450 },
+      "19": { domicile: 700,  stopdesk: 450 },
+      "20": { domicile: 800,  stopdesk: 500 },
+      "21": { domicile: 750,  stopdesk: 450 },
+      "22": { domicile: 750,  stopdesk: 450 },
+      "23": { domicile: 800,  stopdesk: 500 },
+      "24": { domicile: 800,  stopdesk: 500 },
+      "25": { domicile: 750,  stopdesk: 450 },
+      "26": { domicile: 650,  stopdesk: 450 },
+      "27": { domicile: 700,  stopdesk: 450 },
+      "28": { domicile: 750,  stopdesk: 450 },
+      "29": { domicile: 750,  stopdesk: 450 },
+      "30": { domicile: 950,  stopdesk: 600 },
+      "31": { domicile: 700,  stopdesk: 450 },
+      "32": { domicile: 1050, stopdesk: 650 },
+      "33": { domicile: 1400, stopdesk: 900 },
+      "34": { domicile: 700,  stopdesk: 450 },
+      "35": { domicile: 600,  stopdesk: 400 },
+      "36": { domicile: 850,  stopdesk: 500 },
+      "37": { domicile: 1350, stopdesk: 850 },
+      "38": { domicile: 750,  stopdesk: 450 },
+      "39": { domicile: 950,  stopdesk: 600 },
+      "40": { domicile: 800,  stopdesk: 500 },
+      "41": { domicile: 800,  stopdesk: 500 },
+      "42": { domicile: 600,  stopdesk: 400 },
+      "43": { domicile: 750,  stopdesk: 450 },
+      "44": { domicile: 650,  stopdesk: 450 },
+      "45": { domicile: 1100, stopdesk: 700 },
+      "46": { domicile: 750,  stopdesk: 450 },
+      "47": { domicile: 1000, stopdesk: 650 },
+      "48": { domicile: 700,  stopdesk: 450 },
+      "49": { domicile: 1300, stopdesk: 800 },
+      "50": { domicile: 1500, stopdesk: 1000 },
+      "51": { domicile: 900,  stopdesk: 550 },
+      "52": { domicile: 1200, stopdesk: 750 },
+      "53": { domicile: 1350, stopdesk: 850 },
+      "54": { domicile: 1500, stopdesk: 1000 },
+      "55": { domicile: 950,  stopdesk: 600 },
+      "56": { domicile: 1450, stopdesk: 950 },
+      "57": { domicile: 900,  stopdesk: 550 },
+      "58": { domicile: 1100, stopdesk: 700 }
+    };
+
+    const catalogView = document.getElementById("catalogView");
+    const orderPageView = document.getElementById("orderPageView");
+    const productsGrid = document.getElementById("productsGrid");
+    const categoryTabs = document.getElementById("categoryTabs");
+
+    const detailPhoto = document.getElementById("detailPhoto");
+    const colorCirclesContainer = document.getElementById("colorCirclesContainer");
+    const selectedColorLabel = document.getElementById("selectedColorLabel");
+    const detailCat = document.getElementById("detailCat");
+    const detailName = document.getElementById("detailName");
+    const detailDesc = document.getElementById("detailDesc");
+    const offersContainer = document.getElementById("offersContainer");
+
+    const custWilaya = document.getElementById("custWilaya");
+    const custDeliveryType = document.getElementById("custDeliveryType");
+    const custSize = document.getElementById("custSize");
+    const sumOfferPrice = document.getElementById("sumOfferPrice");
+    const sumShipPrice = document.getElementById("sumShipPrice");
+    const sumGrandTotal = document.getElementById("sumGrandTotal");
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    let activeCategory = "all";
+    let selectedProduct = PRODUCTS[0];
+    let selectedColor = PRODUCTS[0].colors[0];
+    let selectedOffer = PRODUCTS[0].offers[0];
+
+    function formatDZD(num) {
+      return `${Number(num || 0).toLocaleString("ar-DZ")} دج`;
+    }
+
+    function getShippingRate() {
+      const code = String(custWilaya.value || "").split("-")[0].trim();
+      const mode = custDeliveryType.value === "stopdesk" ? "stopdesk" : "domicile";
+      const rateObj = WILAYA_RATES[code];
+      if (!rateObj) return 0;
+      return Number(rateObj[mode] ?? 0);
+    }
+
+    // Show Catalog View
+    function showCatalogPage() {
+      orderPageView.classList.add("hidden-view");
+      catalogView.classList.remove("hidden-view");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Open Single Product Order Page
+    function openProductOrderPage(product) {
+      selectedProduct = product;
+      selectedColor = product.colors[0];
+      selectedOffer = product.offers[0];
+
+      // Set same photo & product info
+      detailPhoto.src = product.img;
+      detailPhoto.alt = product.name;
+      detailCat.textContent = product.category;
+      detailName.textContent = product.name;
+      detailDesc.textContent = product.desc;
+
+      // Render Color Circles Under Photo
+      colorCirclesContainer.innerHTML = "";
+      selectedColorLabel.textContent = selectedColor.name;
+
+      product.colors.forEach((col, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "color-circle-btn" + (idx === 0 ? " selected" : "");
+        btn.style.backgroundColor = col.hex;
+        btn.title = col.name;
+        btn.setAttribute("aria-label", col.name);
+
+        btn.addEventListener("click", () => {
+          colorCirclesContainer.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedColor = col;
+          selectedColorLabel.textContent = col.name;
+        });
+
+        colorCirclesContainer.appendChild(btn);
+      });
+
+      // Render Offers
+      offersContainer.innerHTML = "";
+      product.offers.forEach((off, idx) => {
+        const labelEl = document.createElement("label");
+        labelEl.className = "offer-option" + (idx === 0 ? " active" : "");
+        labelEl.innerHTML = `
+          <div class="offer-left">
+            <input type="radio" class="offer-radio" name="productOffer" ${idx === 0 ? "checked" : ""} />
+            <div>
+              <span class="offer-name">${off.label}</span>
+              <span class="offer-sub">${off.sub}</span>
+            </div>
+          </div>
+          <span class="offer-price-tag">${formatDZD(off.totalPrice)}</span>
+        `;
+
+        labelEl.addEventListener("click", () => {
+          offersContainer.querySelectorAll(".offer-option").forEach(el => el.classList.remove("active"));
+          labelEl.classList.add("active");
+          labelEl.querySelector("input").checked = true;
+          selectedOffer = off;
+          recalculateOrder();
+        });
+
+        offersContainer.appendChild(labelEl);
+      });
+
+      // Populate Sizes
+      custSize.innerHTML = "";
+      product.sizes.forEach((sz) => {
+        const opt = document.createElement("option");
+        opt.value = sz;
+        opt.textContent = sz;
+        custSize.appendChild(opt);
+      });
+
+      recalculateOrder();
+
+      // Switch View
+      catalogView.classList.add("hidden-view");
+      orderPageView.classList.remove("hidden-view");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCatalogCards() {
+      productsGrid.innerHTML = "";
+      const list = activeCategory === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "p-card";
+
+        const dotsHtml = item.colors
+          .map(c => `<span class="mini-dot" style="background:${c.hex}" title="${c.name}"></span>`)
+          .join("");
+
+        card.innerHTML = `
+          <div>
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            <div class="p-body">
+              <div>
+                <span class="p-cat">${item.category}</span>
+                <h3 class="p-title">${item.name}</h3>
+                <p class="p-desc">${item.desc}</p>
+                <div class="mini-dots">${dotsHtml}</div>
+              </div>
+              <div class="p-foot">
+                <span class="p-price">${formatDZD(item.price)}</span>
+                <button type="button" class="btn-primary">اطلب الآن</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => {
+          openProductOrderPage(item);
+        });
+
+        productsGrid.appendChild(card);
+      });
+    }
+
+    function populateWilayasWithPrices() {
+      custWilaya.innerHTML = "";
+      WILAYAS.forEach((w) => {
+        const code = w.split("-")[0].trim();
+        const r = WILAYA_RATES[code] || { domicile: 0, stopdesk: 0 };
+        const opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = `${w} (بيت: ${r.domicile} دج / مكتب: ${r.stopdesk} دج)`;
+        if (w.startsWith("16")) opt.selected = true;
+        custWilaya.appendChild(opt);
+      });
+    }
+
+    function recalculateOrder() {
+      const offerAmount = Number(selectedOffer.totalPrice || 0);
+      const shipAmount = getShippingRate();
+      const grand = offerAmount + shipAmount;
+
+      sumOfferPrice.textContent = formatDZD(offerAmount);
+      sumShipPrice.textContent = formatDZD(shipAmount);
+      sumGrandTotal.textContent = formatDZD(grand);
+    }
+
+    // Filter Tabs
+    categoryTabs.querySelectorAll("button[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        categoryTabs.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderCatalogCards();
+      });
+    });
+
+    // Navigation back to catalog
+    document.getElementById("backToCatalogBtn").addEventListener("click", showCatalogPage);
+    document.getElementById("brandHomeBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      showCatalogPage();
+    });
+    document.getElementById("navCatalogLink").addEventListener("click", () => showCatalogPage());
+    document.getElementById("navMapLink").addEventListener("click", () => showCatalogPage());
+    document.getElementById("navOrderBtn").addEventListener("click", () => showCatalogPage());
+
+    custWilaya.addEventListener("change", recalculateOrder);
+    custDeliveryType.addEventListener("change", recalculateOrder);
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const wilaya = custWilaya.value;
+      const modeText = custDeliveryType.value === "stopdesk" ? "للمكتب (Stop Desk)" : "للبيت (À domicile)";
+      const size = custSize.value;
+      const addr = document.getElementById("custAddress").value.trim();
+      const ship = getShippingRate();
+      const total = selectedOffer.totalPrice + ship;
+
+      const msg = [
+        "طلب جديد — مودا ستور (Moda Store)",
+        `الموديل: ${selectedProduct.name}`,
+        `اللون المختار: ${selectedColor.name}`,
+        `المقاس: ${size}`,
+        `العرض: ${selectedOffer.label} (${formatDZD(selectedOffer.totalPrice)})`,
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        `الولاية: ${wilaya}`,
+        `التوصيل: ${modeText} (${formatDZD(ship)})`,
+        addr ? `العنوان/البلدية: ${addr}` : "",
+        `المجموع الإجمالي: ${formatDZD(total)}`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    populateWilayasWithPrices();
+    renderCatalogCards();
+  </script>
+</body>
+</html>
